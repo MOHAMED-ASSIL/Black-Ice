@@ -2,6 +2,11 @@
   "name": "black-ice",
   "version": "2.0.0",
   "description": "A calm, cinematic snake game on black ice at night, drawn with WebGL and played to live classical piano.",
+  "homepage": "https://mohamed-assil.github.io/Black-Ice/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MOHAMED-ASSIL/Black-Ice.git"
+  },
   "author": "MOHAMED-ASSIL",
   "license": "MIT",
   "private": true,

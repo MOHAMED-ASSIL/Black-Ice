@@ -2,13 +2,15 @@
 
 A slow, quiet take on Snake. You guide a snake across black ice at night, swallow the lights, and try not to touch yourself. There are five worlds to cross, and if you make it through all of them the sun comes up.
 
+**[Play it in your browser](https://mohamed-assil.github.io/Black-Ice/)**
+
 ![The snake under the northern lights, with the constellation filling up above it](docs/screenshot.jpg)
 
-It's plain JavaScript and WebGL 2, with no libraries. The snake, the snow and the animals are all drawn by shaders, and the piano is synthesised in the browser, so the game ships without a single image or audio file. It also works offline.
+It's plain JavaScript and WebGL 2, with no libraries. The snake, the snow and the animals are all drawn by shaders, and the piano is synthesised in the browser, so the game ships without a single image or audio file. Download it and it works offline too.
 
 ## Playing
 
-Open `index.html` in a recent Chrome, Edge, Firefox or Safari. That's it, there's nothing to install.
+Play it [online](https://mohamed-assil.github.io/Black-Ice/), or download the repository and open `index.html`. It runs in any recent Chrome, Edge, Firefox or Safari, and there's nothing to install.
 
 | Action | Mouse and keyboard | Touch |
 | --- | --- | --- |
@@ -110,7 +112,7 @@ The tests play the game in a real browser and take a couple of minutes. `npm run
 
 ### Hosting
 
-The folder is already a complete website, so any static host will do. For GitHub Pages, go to **Settings**, then **Pages**, and deploy from the `main` branch.
+The folder is already a complete website, so any static host will do. The online version runs on GitHub Pages, straight from the `main` branch.
 
 ## Licence
 
