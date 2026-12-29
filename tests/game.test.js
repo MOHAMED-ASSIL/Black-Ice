@@ -23,7 +23,7 @@ for (const file of ['index.html', 'dist/black-ice.html']) {
       return [score - before[0], snake.pulses.length - before[1], snake.pendingGrowth > 0];
     });
     assert.deepEqual(gained, [1, 1, true]);
-    assert.equal(await page.textContent('#score'), String(await page.evaluate(() => score)));
+    assert.ok(await page.evaluate(() => $('score').textContent === String(score)));
 
     await page.keyboard.press('Space');
     assert.equal(await page.evaluate(() => state), 'pause');
@@ -34,11 +34,17 @@ for (const file of ['index.html', 'dist/black-ice.html']) {
     await page.evaluate(() => {
       snake.length = 900;
       if (mouse) mouse.on = false;
-      setInterval(() => (wantedAngle = snake.heading + 1.4), 16);
+      const timer = setInterval(() => {
+        wantedAngle = snake.heading + 1.4;
+        if (state !== 'over') return;
+        clearInterval(timer);
+        // Pressed inside the page, so a slow machine cannot delay it until the ice has shattered.
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        window.stateAfterEnter = state;
+      }, 16);
     });
-    await page.waitForFunction(() => state === 'over', null, { timeout: 20000 });
-    await page.keyboard.press('Enter'); // ignored until the ice has shattered
-    assert.equal(await page.evaluate(() => state), 'over');
+    await page.waitForFunction(() => window.stateAfterEnter, null, { timeout: 20000 });
+    assert.equal(await page.evaluate(() => stateAfterEnter), 'over');
     await page.waitForFunction(() => document.body.classList.contains('done'));
 
     await page.click('#play-button');
