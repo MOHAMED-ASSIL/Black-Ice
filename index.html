@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Black Ice</title>
+    <meta
+      name="description"
+      content="A calm, cinematic snake game. Guide a lifelike snake through five worlds of ice and night, to classical piano, until the sun comes up."
+    />
+    <meta name="author" content="MOHAMED-ASSIL" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Black Ice" />
+    <meta
+      property="og:description"
+      content="A calm, cinematic snake game. Swallow the lights and cross the night to the sunrise."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b0d'/%3E%3Cpath d='M5 21c4-9 8-9 11-4s6 4 7-2' fill='none' stroke='%2330b574' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='8' r='3' fill='%23ff9a3c'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body class="ready">
+    <canvas id="game" role="img" aria-label="A snake gliding over black ice while snow falls"></canvas>
+    <div id="score" aria-live="polite">0</div>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="popups" aria-hidden="true"></div>
+    <div id="title">
+      <h1>Black Ice</h1>
+      <p id="instructions">Swallow the lights. Never touch yourself.</p>
+    </div>
+    <div id="end">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <p id="end-news"></p>
+    </div>
+    <div id="world-card" role="status"></div>
+    <button id="play-button" class="main-button">Play</button>
+    <div id="menu"></div>
+    <p id="zen-note" role="status"></p>
+    <div id="chooser" role="dialog" aria-labelledby="chooser-title">
+      <h2 id="chooser-title"></h2>
+      <div id="chooser-options"></div>
+      <button id="chooser-done" class="main-button">Done</button>
+    </div>
+    <div id="album" role="dialog" aria-labelledby="album-title">
+      <h2 id="album-title">Rare visitors</h2>
+      <div id="album-pages"></div>
+      <button id="album-done" class="main-button">Done</button>
+      <button id="erase-open" class="text-button">Erase all progress</button>
+    </div>
+    <div id="erase" role="alertdialog" aria-labelledby="erase-title" aria-describedby="erase-text">
+      <h2 id="erase-title">Erase all progress?</h2>
+      <p id="erase-text">Your snakes, worlds, best score, ghost and photos will be gone for good.</p>
+      <div>
+        <button id="erase-keep" class="main-button">Keep everything</button>
+        <button id="erase-confirm" class="main-button quiet">Erase</button>
+      </div>
+    </div>
+    <div id="photo" role="dialog" aria-label="Your photo">
+      <img id="photo-image" alt="The snake in the paused game" />
+      <div>
+        <button id="photo-save" class="main-button">Save photo</button>
+        <button id="photo-back" class="main-button quiet">Back</button>
+      </div>
+      <p id="photo-note" role="status"></p>
+    </div>
+    <button class="icon-button" id="pause-button" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg>
+    </button>
+    <button class="icon-button" id="sound-button" aria-label="Turn sound off">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9z" />
+        <path id="sound-wave" d="M17 8.5c2 2.2 2 4.8 0 7" />
+      </svg>
+    </button>
+
+    <!-- Order matters: each file uses the ones above it. -->
+    <script src="src/core/utils.js"></script>
+    <script src="src/core/state.js"></script>
+    <script src="src/render/webgl.js"></script>
+    <script src="src/render/shaders/snake.js"></script>
+    <script src="src/render/shaders/lights.js"></script>
+    <script src="src/render/shaders/snow.js"></script>
+    <script src="src/render/shaders/weather.js"></script>
+    <script src="src/render/shaders/visitors.js"></script>
+    <script src="src/render/meshes.js"></script>
+    <script src="src/render/snow-surface.js"></script>
+    <script src="src/render/camera.js"></script>
+    <script src="src/render/scene.js"></script>
+    <script src="src/audio/score.js"></script>
+    <script src="src/audio/scores/moonlight.js"></script>
+    <script src="src/audio/scores/clair-de-lune.js"></script>
+    <script src="src/audio/scores/prelude-c-minor.js"></script>
+    <script src="src/audio/scores/gymnopedie.js"></script>
+    <script src="src/audio/scores/arabesque.js"></script>
+    <script src="src/audio/piano.js"></script>
+    <script src="src/audio/music.js"></script>
+    <script src="src/audio/sound.js"></script>
+    <script src="src/game/world.js"></script>
+    <script src="src/game/worlds.js"></script>
+    <script src="src/game/snakes.js"></script>
+    <script src="src/game/lights.js"></script>
+    <script src="src/game/constellation.js"></script>
+    <script src="src/game/ghost.js"></script>
+    <script src="src/game/sunrise.js"></script>
+    <script src="src/game/visitors.js"></script>
+    <script src="src/game/fish.js"></script>
+    <script src="src/game/snake.js"></script>
+    <script src="src/game/snowfall.js"></script>
+    <script src="src/game/flow.js"></script>
+    <script src="src/game/photo.js"></script>
+    <script src="src/game/menu.js"></script>
+    <script src="src/game/erase.js"></script>
+    <script src="src/game/input.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>

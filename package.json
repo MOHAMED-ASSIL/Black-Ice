@@ -1,0 +1,20 @@
+{
+  "name": "black-ice",
+  "version": "2.0.0",
+  "description": "A calm, cinematic snake game on black ice at night, drawn with WebGL and played to live classical piano.",
+  "author": "MOHAMED-ASSIL",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node --test --test-concurrency=1 tests/game.test.js tests/robustness.test.js tests/regressions.test.js tests/journey.test.js tests/visitors.test.js",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"tools/**/*.js\" styles index.html"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "prettier": "3.8.1"
+  }
+}
