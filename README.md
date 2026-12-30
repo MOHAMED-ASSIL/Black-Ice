@@ -4,7 +4,9 @@ A slow, quiet take on Snake. You guide a snake across black ice at night, swallo
 
 **[Play it in your browser](https://mohamed-assil.github.io/Black-Ice/)**
 
-![The snake under the northern lights, with the constellation filling up above it](docs/screenshot.jpg)
+<p>
+  <img src="docs/gameplay.gif" width="100%" alt="The snake swallows lights on black ice, under the northern lights and at dawn, where it turns into the blue viper" />
+</p>
 
 It's plain JavaScript and WebGL 2, with no libraries. The snake, the snow and the animals are all drawn by shaders, and the piano is synthesised in the browser, so the game ships without a single image or audio file. Download it and it works offline too.
 
@@ -46,6 +48,8 @@ The first time you finish Dawn, you get the sunrise. You can stop there or carry
 
 ## Snakes
 
+![The green tree python, ivory python, coral snake and blue viper](docs/snakes.jpg)
+
 | Snake | How to get it |
 | --- | --- |
 | Green tree python | Yours from the start |
@@ -54,8 +58,6 @@ The first time you finish Dawn, you get the sunrise. You can stop there or carry
 | Blue viper | Reach the last world, Dawn |
 
 You turn into a new snake the moment you earn it. To switch back, use **Snake** on the title screen.
-
-![The ivory python, coral snake and blue viper](docs/snakes.jpg)
 
 ## Visitors
 
@@ -82,7 +84,7 @@ src/audio/          Piano, music and sound effects, with the notes in scores/
 src/main.js         Main loop
 tests/              Browser tests
 tools/build.js      Packs the game into a single file
-docs/               Pictures for this page
+docs/               Pictures for this page and for link previews
 ```
 
 The scripts are ordinary files rather than modules, because browsers refuse to load modules from a page you open by double-clicking. The catch is that they all share one scope, so top-level names have to be unique.
